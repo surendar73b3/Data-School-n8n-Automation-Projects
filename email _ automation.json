@@ -1,0 +1,147 @@
+{
+  "name": "email _ automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "faae3017-1441-457c-a1d6-35ee21683f56",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        128,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1k3UZFiM00G00tE5NxNht0Fh5LF58qIQUzenZe0V997k",
+          "mode": "list",
+          "cachedResultName": "students email",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k3UZFiM00G00tE5NxNht0Fh5LF58qIQUzenZe0V997k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k3UZFiM00G00tE5NxNht0Fh5LF58qIQUzenZe0V997k/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "9fb57609-e381-4942-a142-6b12458981d7",
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        -16
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FTirzVomPmdm2Yky",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['03kavyak@gmail.com'] }}",
+        "subject": "DATA SCHOOL – Join Our Official WhatsApp Group",
+        "message": "\n<!DOCTYPE html>\n<html>\n<body style=\"font-family: Arial, sans-serif; font-size: 14px; line-height: 1.7; color: #333333;\">\n\n<p>Dear Student,</p>\n\n<p>\nCongratulations on joining the <strong>Agentic AI Bootcamp</strong> offered by\n<strong>The Data School!</strong> We're excited to have you with us.\n</p>\n\n<p>\nThe bootcamp begins on <strong>7th December</strong>. The meeting link will be shared only in our official WhatsApp group, so you must join the group to receive it.\nYou will also get class updates, learning materials, and other important announcements there.\n</p>\n\n<p style=\"margin: 25px 0;\">\n<strong>Join the WhatsApp Group:</strong><br><br>\n<a href=\"https://chat.whatsapp.com/F99Mu1Vv0vLFCNsET3HxiL?s=cl&amp;p=a&amp;iam=2\"\nstyle=\"background-color: #25D366; color: #ffffff; padding: 12px 22px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;\">\nJoin WhatsApp Group\n</a>\n</p>\n\n<p style=\"color: #d93025;\">\n<strong>Important:</strong> Please join the group before the bootcamp starts on 7th December so you don't miss the meeting link.\n</p>\n\n<p>\nIf you have already joined the group, please ignore this email.\n</p>\n\n<p>Thank you for your cooperation.</p>\n\n<p>\nBest Regards,<br>\n<strong>Team DATA SCHOOL</strong>\n</p>\n\n</body>\n</html>\n",
+        "options": {}
+      },
+      "id": "f85970b0-ce4f-4b6a-b289-7d93a7e2b6d6",
+      "name": "Send a message",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        912,
+        0
+      ],
+      "webhookId": "6079208f-4148-457e-9974-0601536426b8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "uQipc06jbJSXJo2T",
+          "name": "Gmail account 5"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "b1f863a3-7b29-4440-a072-6a989f972490",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        576,
+        -16
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d42bc53b-47d0-4b68-b2c9-20ffc4ed4f6a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5b3a5d36bfef2f893f2f6ca40b589a7401146f6f83c405900ec78db9069b2b8f"
+  },
+  "nodeGroups": [],
+  "id": "h7aWGog3OcAjNia3",
+  "tags": []
+}
